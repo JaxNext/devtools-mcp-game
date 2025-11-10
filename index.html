@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Think, Don't Touch - DevTools MCP Game</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <!-- Violation Warning Overlay -->
+    <div id="violationOverlay" class="violation-overlay hidden">
+        <div class="violation-content">
+            <h2>⚠️ NO TOUCHING!</h2>
+            <p>Progress Reset</p>
+        </div>
+    </div>
+
+    <!-- Stats Panel (always visible during gameplay) -->
+    <div id="statsPanel" class="stats-panel hidden">
+        <div>Level: <span id="currentLevelDisplay">1</span>/4</div>
+        <div>Violations: <span id="violationCountDisplay">0</span></div>
+    </div>
+
+    <!-- Intro Screen -->
+    <div id="introScreen" class="screen active">
+        <div class="container">
+            <h1 class="game-title">Think, Don't Touch</h1>
+            <p class="tagline">A DevTools MCP Challenge</p>
+            
+            <div class="rules-box">
+                <h2>Core Rules</h2>
+                <ul>
+                    <li class="rule-no">❌ No mouse movement</li>
+                    <li class="rule-no">❌ No mouse clicks</li>
+                    <li class="rule-no">❌ No keyboard input</li>
+                    <li class="rule-yes">✅ Use Chrome DevTools MCP tools ONLY</li>
+                </ul>
+            </div>
+
+            <div class="info-box">
+                <h3>What happens if you break rules?</h3>
+                <ul>
+                    <li>⚠️ Visual warning</li>
+                    <li>🔄 Current progress resets</li>
+                    <li>📊 Violation tracked</li>
+                </ul>
+            </div>
+
+            <div class="info-box">
+                <h3>Getting Started</h3>
+                <ol>
+                    <li>Open your IDE with agent mode enabled</li>
+                    <li>Install <a href="https://github.com/ChromeDevTools/chrome-devtools-mcp" target="_blank">Chrome DevTools MCP</a></li>
+                    <li>Tell AI to use DevTools MCP tools to play the game</li>
+                </ol>
+            </div>
+
+            <button id="startGameBtn" class="btn-primary">Start Game</button>
+        </div>
+    </div>
+
+    <!-- Level 1: Identity -->
+    <div id="level1" class="screen">
+        <div class="container">
+            <div class="level-header">
+                <h2>Level 1: Identity</h2>
+                <p class="level-objective">🎯 Enter your name in the input field</p>
+            </div>
+
+            <div class="hint-box">
+                <p>💡 <strong>Hint:</strong> Use <code>fill_form</code> tool to set input value</p>
+                <p>⚠️ Remember: Don't touch your keyboard!</p>
+            </div>
+
+            <div class="level-content">
+                <label for="nameInput">Your Name:</label>
+                <input type="text" id="nameInput" placeholder="Enter your name..." />
+                <p id="nameValidation" class="validation-msg"></p>
+            </div>
+
+            <button id="level1NextBtn" class="btn-next hidden">Next Level →</button>
+        </div>
+    </div>
+
+    <!-- Level 2: Avatar Selection -->
+    <div id="level2" class="screen">
+        <div class="container">
+            <div class="level-header">
+                <h2>Level 2: Avatar Selection</h2>
+                <p class="level-objective">🎯 Upload an image as your avatar</p>
+            </div>
+
+            <div class="hint-box">
+                <p>💡 <strong>Hint:</strong> Use <code>upload_file</code> tool to select an image</p>
+                <p>⚠️ Remember: You can't click 'Browse'!</p>
+            </div>
+
+            <div class="level-content">
+                <input type="file" id="avatarInput" accept="image/*" />
+                <div id="avatarPreview" class="avatar-preview">
+                    <p>No avatar selected</p>
+                </div>
+            </div>
+
+            <button id="level2NextBtn" class="btn-next hidden">Next Level →</button>
+        </div>
+    </div>
+
+    <!-- Level 3: Precision Drag -->
+    <div id="level3" class="screen">
+        <div class="container">
+            <div class="level-header">
+                <h2>Level 3: Precision Drag</h2>
+                <p class="level-objective">🎯 Drag the circle into the square target</p>
+            </div>
+
+            <div class="hint-box">
+                <p>💡 <strong>Hint:</strong> Use <code>drag</code> tool to move the circle</p>
+                <p>⚠️ Remember: No manual dragging!</p>
+            </div>
+
+            <div class="level-content drag-zone">
+                <div id="targetSquare" class="target-square">
+                    <span>TARGET</span>
+                </div>
+                <div id="circle" class="circle">●</div>
+                <p id="dragStatus" class="validation-msg"></p>
+            </div>
+
+            <button id="level3NextBtn" class="btn-next hidden">Next Level →</button>
+        </div>
+    </div>
+
+    <!-- Level 4: Key Master -->
+    <div id="level4" class="screen">
+        <div class="container">
+            <div class="level-header">
+                <h2>Level 4: Key Master</h2>
+                <p class="level-objective">🎯 Press the key combination shown below</p>
+            </div>
+
+            <div class="hint-box">
+                <p>💡 <strong>Hint:</strong> Use <code>press_key</code> tool to dispatch keyboard events</p>
+                <p>⚠️ Remember: You can't press keys physically!</p>
+            </div>
+
+            <div class="level-content">
+                <div class="key-display">
+                    <p>Press this combination:</p>
+                    <div id="keyCombo" class="key-combo">Ctrl + Shift + G</div>
+                </div>
+                <p id="keyStatus" class="validation-msg"></p>
+            </div>
+
+            <button id="level4NextBtn" class="btn-next hidden">Complete Game →</button>
+        </div>
+    </div>
+
+    <!-- Victory Screen -->
+    <div id="victoryScreen" class="screen">
+        <div class="container">
+            <h1 class="victory-title">🎉 Victory!</h1>
+            <p class="victory-subtitle">You completed the game without touching anything!</p>
+
+            <div class="stats-box">
+                <h3>Final Stats</h3>
+                <div class="stat-item">
+                    <span>Total Violations:</span>
+                    <span id="finalViolations">0</span>
+                </div>
+                <div class="stat-item">
+                    <span>Completions:</span>
+                    <span id="finalCompletions">1</span>
+                </div>
+                <div class="stat-item">
+                    <span>Your Name:</span>
+                    <span id="finalName">-</span>
+                </div>
+            </div>
+
+            <button id="playAgainBtn" class="btn-primary">Play Again</button>
+        </div>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>
