@@ -321,6 +321,17 @@ function showVictoryScreen() {
 }
 
 // ==========================================
+// TAB KEY PREVENTION
+// ==========================================
+
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Tab') {
+        e.preventDefault();
+        return false;
+    }
+});
+
+// ==========================================
 // INITIALIZATION
 // ==========================================
 
@@ -333,11 +344,11 @@ window.addEventListener("DOMContentLoaded", () => {
     
     // Setup violation detection
     document.addEventListener('mousemove', handleViolation);
-    document.addEventListener('click', handleViolation);
-    document.addEventListener('keydown', handleViolation);
-    document.addEventListener('keypress', handleViolation);
-    document.addEventListener('touchstart', handleViolation);
-    document.addEventListener('touchmove', handleViolation);
+    // document.addEventListener('click', handleViolation);
+    // document.addEventListener('keydown', handleViolation);
+    // document.addEventListener('keypress', handleViolation);
+    // document.addEventListener('touchstart', handleViolation);
+    // document.addEventListener('touchmove', handleViolation);
     
     // Setup all levels
     setupLevel1();
