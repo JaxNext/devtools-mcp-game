@@ -77,7 +77,7 @@ function resetCurrentLevel() {
             break;
         case 2:
             document.getElementById('avatarInput').value = '';
-            document.getElementById('avatarPreview').innerHTML = '<p>No avatar selected</p>';
+            document.getElementById('avatarPreview').innerHTML = '<p>未选择头像</p>';
             document.getElementById('level2NextBtn').classList.add('hidden');
             break;
         case 3:
@@ -121,7 +121,7 @@ function showScreen(screenId) {
 }
 
 function updateViolationDisplay() {
-    document.getElementById('violationCountDisplay').textContent = gameState.violationCount;
+    // document.getElementById('violationCountDisplay').textContent = gameState.violationCount;
 }
 
 function updateLevelDisplay() {
@@ -146,11 +146,11 @@ function setupLevel1() {
             nameValidation.className = 'validation-msg';
             nextBtn.classList.add('hidden');
         } else if (name.length < 2 || name.length > 30) {
-            nameValidation.textContent = '❌ Name must be between 2-30 characters';
+            nameValidation.textContent = '❌ 名字必须在 2-30 个字符之间';
             nameValidation.className = 'validation-msg error';
             nextBtn.classList.add('hidden');
         } else {
-            nameValidation.textContent = '✅ Name accepted!';
+            nameValidation.textContent = '✅ 收到你的名字啦！';
             nameValidation.className = 'validation-msg success';
             nextBtn.classList.remove('hidden');
             
@@ -247,7 +247,7 @@ function setupLevel3() {
         
         if (isInside) {
             targetSquare.classList.add('success');
-            dragStatus.textContent = '✅ Perfect! Circle is in the target!';
+            dragStatus.textContent = '✅ 完美！圆形已经在目标中！';
             dragStatus.className = 'validation-msg success';
             nextBtn.classList.remove('hidden');
         } else {
@@ -264,6 +264,61 @@ function setupLevel3() {
     // Also check on style changes using MutationObserver
     const observer = new MutationObserver(checkCollision);
     observer.observe(circle, { attributes: true, attributeFilter: ['style'] });
+    
+    // Add drag and drop functionality
+    circle.addEventListener('dragstart', function(e) {
+        e.dataTransfer.effectAllowed = 'move';
+        e.dataTransfer.setData('text/html', this.innerHTML);
+        // Hide the original circle during drag
+        setTimeout(() => {
+            this.style.opacity = '0';
+        }, 0);
+    });
+    
+    circle.addEventListener('dragend', function(e) {
+        // Show the circle back after drag ends
+        this.style.opacity = '1';
+    });
+    
+    targetSquare.addEventListener('dragover', function(e) {
+        if (e.preventDefault) {
+            e.preventDefault();
+        }
+        e.dataTransfer.dropEffect = 'move';
+        return false;
+    });
+    
+    targetSquare.addEventListener('dragenter', function(e) {
+        this.classList.add('drag-over');
+    });
+    
+    targetSquare.addEventListener('dragleave', function(e) {
+        this.classList.remove('drag-over');
+    });
+    
+    targetSquare.addEventListener('drop', function(e) {
+        if (e.stopPropagation) {
+            e.stopPropagation();
+        }
+        this.classList.remove('drag-over');
+        
+        // Get the target's position and center the circle on it
+        const targetRect = targetSquare.getBoundingClientRect();
+        const dragZone = document.querySelector('.drag-zone');
+        const dragZoneRect = dragZone.getBoundingClientRect();
+        
+        // Calculate position relative to drag-zone container
+        const centerX = targetRect.left - dragZoneRect.left + targetRect.width / 2 - circle.offsetWidth / 2;
+        const centerY = targetRect.top - dragZoneRect.top + targetRect.height / 2 - circle.offsetHeight / 2;
+        
+        circle.style.position = 'absolute';
+        circle.style.left = centerX + 'px';
+        circle.style.top = centerY + 'px';
+        
+        checkCollision();
+        
+        return false;
+    });
     
     nextBtn.addEventListener('click', () => {
         gameState.levelsCompleted[2] = true;
@@ -295,7 +350,7 @@ function setupLevel4() {
             e.shiftKey === requiredKeys.shiftKey &&
             e.key.toUpperCase() === requiredKeys.key
         ) {
-            keyStatus.textContent = '✅ Correct key combination pressed!';
+            keyStatus.textContent = '✅ 组合键正确！';
             keyStatus.className = 'validation-msg success';
             nextBtn.classList.remove('hidden');
         }
@@ -314,9 +369,21 @@ function setupLevel4() {
 // ==========================================
 
 function showVictoryScreen() {
-    document.getElementById('finalViolations').textContent = gameState.violationCount;
+    // document.getElementById('finalViolations').textContent = gameState.violationCount;
     document.getElementById('finalCompletions').textContent = gameState.completionCount;
-    document.getElementById('finalName').textContent = gameState.playerName || '-';
+    
+    // Display champion name
+    document.getElementById('championName').textContent = gameState.playerName || '冠军';
+    
+    // Display champion avatar if available
+    const championAvatar = document.getElementById('championAvatar');
+    if (gameState.avatarPath) {
+        championAvatar.src = gameState.avatarPath;
+        championAvatar.style.display = 'block';
+    } else {
+        championAvatar.style.display = 'none';
+    }
+    
     showScreen('victoryScreen');
 }
 
@@ -336,14 +403,14 @@ document.addEventListener('keydown', function(e) {
 // ==========================================
 
 window.addEventListener("DOMContentLoaded", () => {
-    console.log("DevTools MCP Game Loaded");
-    console.log("WARNING: Mouse/Keyboard detection is ACTIVE!");
+    // console.log("DevTools MCP Game Loaded");
+    // console.log("WARNING: Mouse/Keyboard detection is ACTIVE!");
     
     // Load saved game state
     loadGameState();
     
     // Setup violation detection
-    document.addEventListener('mousemove', handleViolation);
+    // document.addEventListener('mousemove', handleViolation);
     // document.addEventListener('click', handleViolation);
     // document.addEventListener('keydown', handleViolation);
     // document.addEventListener('keypress', handleViolation);

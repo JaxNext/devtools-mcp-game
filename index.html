@@ -3,48 +3,47 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Think, Don't Touch - DevTools MCP Game</title>
+    <title>DevTools MCP 大闯关</title>
     <link rel="stylesheet" href="index.css">
 </head>
 <body>
     <!-- Violation Warning Overlay -->
     <div id="violationOverlay" class="violation-overlay hidden">
         <div class="violation-content">
-            <h2>⚠️ NO TOUCHING!</h2>
-            <p>Progress Reset</p>
+            <h2>⚠️ 不要触碰！</h2>
+            <p>进度已重置</p>
         </div>
     </div>
 
     <!-- Stats Panel (always visible during gameplay) -->
     <div id="statsPanel" class="stats-panel hidden">
-        <div>Level: <span id="currentLevelDisplay">1</span>/4</div>
-        <div>Violations: <span id="violationCountDisplay">0</span></div>
+        <div>关卡：<span id="currentLevelDisplay">1</span>/4</div>
+        <!-- <div>违规次数：<span id="violationCountDisplay">0</span></div> -->
     </div>
 
     <!-- Intro Screen -->
     <div id="introScreen" class="screen active">
         <div class="container">
-            <h1 class="game-title">Think, Don't Touch</h1>
-            <p class="tagline">A DevTools MCP Challenge</p>
+            <h1 class="game-title">DevTools MCP 大闯关</h1>
             
             <div class="rules-box">
-                <h2>Core Rules</h2>
+                <h2>游戏规则</h2>
                 <ul>
-                    <li class="rule-no">❌ No manual mouse movement, clicks, or keyboard inputs</li>
-                    <li class="rule-yes">✅ MUST Use Chrome DevTools MCP tools except for <code>evaluate_script</code></li>
+                    <li class="rule-no">❌ 禁止用手操作鼠标移动、点击或键盘输入</li>
+                    <li class="rule-yes">✅ 必须使用指定的 Chrome DevTools MCP 工具</li>
                 </ul>
             </div>
 
             <div class="info-box">
-                <h3>Getting Started</h3>
+                <h3>入门指南</h3>
                 <ol>
-                    <li>Open your IDE with agent mode enabled</li>
-                    <li>Install <a href="https://github.com/ChromeDevTools/chrome-devtools-mcp" target="_blank">Chrome DevTools MCP</a></li>
-                    <li>Tell AI to use DevTools MCP tools to play the game</li>
+                    <li>打开 IDE，启动 Agent 模式</li>
+                    <li>安装 <a href="https://github.com/ChromeDevTools/chrome-devtools-mcp" target="_blank">Chrome DevTools MCP</a></li>
+                    <li>告诉 AI 必须使用 DevTools MCP 工具来玩游戏</li>
                 </ol>
             </div>
 
-            <button id="startGameBtn" class="btn-primary">Start Game</button>
+            <button id="startGameBtn" class="btn-primary">开始游戏</button>
         </div>
     </div>
 
@@ -52,22 +51,22 @@
     <div id="level1" class="screen">
         <div class="container">
             <div class="level-header">
-                <h2>Level 1: Identity</h2>
-                <p class="level-objective">🎯 Enter your name in the input field</p>
+                <h2>关卡 1：身份</h2>
+                <p class="level-objective">🎯 在输入框中输入你的名字</p>
             </div>
 
             <div class="hint-box">
-                <p>💡 <strong>Hint:</strong> Use <code>fill_form</code> tool to set input value</p>
-                <p>⚠️ Remember: Don't touch your keyboard!</p>
+                <p>💡 <strong>提示：</strong>使用 <code>fill_form</code> 工具来设置输入值</p>
+                <p>⚠️ 记住：不要触碰键盘！</p>
             </div>
 
             <div class="level-content">
-                <label for="nameInput">Your Name:</label>
-                <input type="text" id="nameInput" placeholder="Enter your name..." />
+                <label for="nameInput">你的名字：</label>
+                <input type="text" id="nameInput" placeholder="输入你的名字..." />
                 <p id="nameValidation" class="validation-msg"></p>
             </div>
 
-            <button id="level1NextBtn" class="btn-next hidden">Next Level →</button>
+            <button id="level1NextBtn" class="btn-next hidden">下一关 →</button>
         </div>
     </div>
 
@@ -75,23 +74,23 @@
     <div id="level2" class="screen">
         <div class="container">
             <div class="level-header">
-                <h2>Level 2: Avatar Selection</h2>
-                <p class="level-objective">🎯 Upload an image as your avatar</p>
+                <h2>关卡 2：头像选择</h2>
+                <p class="level-objective">🎯 上传一张图片作为你的头像</p>
             </div>
 
             <div class="hint-box">
-                <p>💡 <strong>Hint:</strong> Use <code>upload_file</code> tool to select an image</p>
-                <p>⚠️ Remember: You can't click 'Browse'!</p>
+                <p>💡 <strong>提示：</strong>使用 <code>upload_file</code> 工具来选择图片</p>
+                <p>⚠️ 记住：你不能亲手上传！</p>
             </div>
 
             <div class="level-content">
                 <input type="file" id="avatarInput" accept="image/*" />
                 <div id="avatarPreview" class="avatar-preview">
-                    <p>No avatar selected</p>
+                    <p>未选择头像</p>
                 </div>
             </div>
 
-            <button id="level2NextBtn" class="btn-next hidden">Next Level →</button>
+            <button id="level2NextBtn" class="btn-next hidden">下一关 →</button>
         </div>
     </div>
 
@@ -99,24 +98,24 @@
     <div id="level3" class="screen">
         <div class="container">
             <div class="level-header">
-                <h2>Level 3: Precision Drag</h2>
-                <p class="level-objective">🎯 Drag the circle into the square target</p>
+                <h2>关卡 3：精准拖动</h2>
+                <p class="level-objective">🎯 将圆形拖动到方形目标中</p>
             </div>
 
             <div class="hint-box">
-                <p>💡 <strong>Hint:</strong> Use <code>drag</code> tool to move the circle</p>
-                <p>⚠️ Remember: No manual dragging!</p>
+                <p>💡 <strong>提示：</strong>使用 <code>drag</code> 工具来移动圆形</p>
+                <p>⚠️ 记住：不能手动拖动！</p>
             </div>
 
             <div class="level-content drag-zone">
                 <div id="targetSquare" class="target-square">
-                    <span>TARGET</span>
+                    <span>目标</span>
                 </div>
-                <div id="circle" class="circle">●</div>
+                <div id="circle" class="circle" draggable="true">●</div>
                 <p id="dragStatus" class="validation-msg"></p>
             </div>
 
-            <button id="level3NextBtn" class="btn-next hidden">Next Level →</button>
+            <button id="level3NextBtn" class="btn-next hidden">下一关 →</button>
         </div>
     </div>
 
@@ -124,50 +123,52 @@
     <div id="level4" class="screen">
         <div class="container">
             <div class="level-header">
-                <h2>Level 4: Key Master</h2>
-                <p class="level-objective">🎯 Press the key combination shown below</p>
+                <h2>关卡 4：按键大师</h2>
+                <p class="level-objective">🎯 按下下面显示的组合键</p>
             </div>
 
             <div class="hint-box">
-                <p>💡 <strong>Hint:</strong> Use <code>press_key</code> tool to dispatch keyboard events</p>
-                <p>⚠️ Remember: You can't press keys physically!</p>
+                <p>💡 <strong>提示：</strong>使用 <code>press_key</code> 工具来触发键盘事件</p>
+                <p>⚠️ 记住：你不能物理按键！</p>
             </div>
 
             <div class="level-content">
                 <div class="key-display">
-                    <p>Press this combination:</p>
+                    <p>按下这个组合键：</p>
                     <div id="keyCombo" class="key-combo">Ctrl + Shift + G</div>
                 </div>
                 <p id="keyStatus" class="validation-msg"></p>
             </div>
 
-            <button id="level4NextBtn" class="btn-next hidden">Complete Game →</button>
+            <button id="level4NextBtn" class="btn-next hidden">完成游戏 →</button>
         </div>
     </div>
 
     <!-- Victory Screen -->
     <div id="victoryScreen" class="screen">
         <div class="container">
-            <h1 class="victory-title">🎉 Victory!</h1>
-            <p class="victory-subtitle">You completed the game without touching anything!</p>
+            <h1 class="victory-title">🎉 胜利！</h1>
+            <p class="victory-subtitle">你用 DevTools MCP 通关了游戏！</p>
+
+            <div class="champion-display">
+                <div class="champion-avatar">
+                    <img id="championAvatar" src="" alt="Champion" style="display: none;" />
+                </div>
+                <h2 class="champion-name" id="championName">-</h2>
+            </div>
 
             <div class="stats-box">
-                <h3>Final Stats</h3>
-                <div class="stat-item">
-                    <span>Total Violations:</span>
+                <!-- <div class="stat-item">
+                    <span>总违规次数：</span>
                     <span id="finalViolations">0</span>
-                </div>
+                </div> -->
                 <div class="stat-item">
-                    <span>Completions:</span>
-                    <span id="finalCompletions">1</span>
-                </div>
-                <div class="stat-item">
-                    <span>Your Name:</span>
-                    <span id="finalName">-</span>
+                    <h3>通关次数：</h3>
+                    <h3 id="finalCompletions">1</h3>
                 </div>
             </div>
 
-            <button id="playAgainBtn" class="btn-primary">Play Again</button>
+            <button id="playAgainBtn" class="btn-primary">再玩一次</button>
         </div>
     </div>
 

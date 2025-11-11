@@ -416,6 +416,58 @@ code {
     margin-bottom: 30px;
 }
 
+/* Champion Display */
+.champion-display {
+    text-align: center;
+    margin: 40px 0;
+    padding: 30px;
+    background: linear-gradient(135deg, rgba(0, 255, 157, 0.1) 0%, rgba(0, 204, 255, 0.1) 100%);
+    border: 3px solid #00ff9d;
+    border-radius: 15px;
+    box-shadow: 0 0 40px rgba(0, 255, 157, 0.4);
+    animation: championGlow 3s ease-in-out infinite;
+}
+
+@keyframes championGlow {
+    0%, 100% { box-shadow: 0 0 40px rgba(0, 255, 157, 0.4); }
+    50% { box-shadow: 0 0 60px rgba(0, 255, 157, 0.7); }
+}
+
+.champion-avatar {
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 20px;
+    border: 4px solid #00ff9d;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 0 30px rgba(0, 255, 157, 0.6);
+    background: rgba(0, 0, 0, 0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.champion-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.champion-name {
+    font-size: 2.5rem;
+    color: #00ff9d;
+    text-shadow: 0 0 20px rgba(0, 255, 157, 0.8);
+    margin: 0;
+    font-weight: bold;
+    letter-spacing: 2px;
+    animation: championNameFloat 2s ease-in-out infinite;
+}
+
+@keyframes championNameFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
 .stat-item {
     display: flex;
     justify-content: space-between;
